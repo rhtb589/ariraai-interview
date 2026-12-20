@@ -1,0 +1,116 @@
+{
+  "$defs": {
+    "Conversation": {
+      "additionalProperties": false,
+      "properties": {
+        "chat_id": {
+          "title": "Chat Id",
+          "type": "string"
+        },
+        "received_at": {
+          "format": "date-time",
+          "title": "Received At",
+          "type": "string"
+        },
+        "channel": {
+          "enum": [
+            "email",
+            "whatsapp"
+          ],
+          "title": "Channel",
+          "type": "string"
+        },
+        "customer_name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Customer Name",
+          "type": "string"
+        },
+        "from_contact": {
+          "maxLength": 200,
+          "title": "From Contact",
+          "type": "string"
+        },
+        "messages": {
+          "items": {
+            "$ref": "#/$defs/Message"
+          },
+          "maxItems": 30,
+          "minItems": 1,
+          "title": "Messages",
+          "type": "array"
+        }
+      },
+      "required": [
+        "chat_id",
+        "received_at",
+        "channel",
+        "customer_name",
+        "from_contact",
+        "messages"
+      ],
+      "title": "Conversation",
+      "type": "object"
+    },
+    "Message": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "enum": [
+            "customer",
+            "agent"
+          ],
+          "title": "From",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "text"
+      ],
+      "title": "Message",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "company": {
+      "const": "Nookwell Home",
+      "title": "Company",
+      "type": "string"
+    },
+    "today": {
+      "format": "date",
+      "title": "Today",
+      "type": "string"
+    },
+    "timezone": {
+      "const": "Asia/Kolkata",
+      "title": "Timezone",
+      "type": "string"
+    },
+    "chats": {
+      "items": {
+        "$ref": "#/$defs/Conversation"
+      },
+      "maxItems": 14,
+      "minItems": 1,
+      "title": "Chats",
+      "type": "array"
+    }
+  },
+  "required": [
+    "company",
+    "today",
+    "timezone",
+    "chats"
+  ],
+  "title": "Inbox",
+  "type": "object"
+}

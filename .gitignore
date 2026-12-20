@@ -1,0 +1,38 @@
+# Local credentials. Keep the blank setup template.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Private inputs and generated exports, including stray copies
+/data/
+/output/
+01_Orders.csv
+02_Products.csv
+03_Support_Policy.md
+04_Customer_Chats.json
+customers.json
+!/examples/customers.json
+results.csv
+*.xlsx
+*.xlsx.inspect.ndjson
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Installed dependencies, including the archive runtime symlink
+node_modules
+.venv/
+venv/
+
+# Local caches, test output and diagnostics
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+coverage/
+*.log
+.DS_Store
+Thumbs.db
